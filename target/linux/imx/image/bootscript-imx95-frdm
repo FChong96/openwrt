@@ -1,0 +1,7 @@
+echo "Starting OpenWrt on FRDM-i.MX95"
+setenv loadaddr 0x90400000
+setenv fdt_addr_r 0x93000000
+ext4load mmc 1:1 ${loadaddr} Image
+ext4load mmc 1:1 ${fdt_addr_r} imx95-15x15-frdm.dtb
+setenv bootargs "root=/dev/mmcblk1p2 rootwait rw rootfstype=squashfs,f2fs console=ttyLP0,115200 earlycon"
+booti ${loadaddr} - ${fdt_addr_r}

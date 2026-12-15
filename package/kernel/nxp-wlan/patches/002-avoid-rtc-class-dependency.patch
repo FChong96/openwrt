@@ -1,0 +1,36 @@
+From: OpenWrt i.MX95 port
+Subject: [PATCH] Avoid requiring the optional RTC class for timestamps
+
+OpenWrt may build a kernel without CONFIG_RTC_CLASS.  In that configuration
+rtc_ktime_to_tm() is declared by the headers but is not linked into vmlinux,
+so the out-of-tree module fails modpost.  The generic time conversion helpers
+provide the same timestamp without depending on the RTC subsystem.
+
+--- a/mlinux/moal_main.c
++++ b/mlinux/moal_main.c
+@@ -83,7 +83,7 @@
+ #include <linux/hrtimer.h>
+ #endif
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 38)
+-#include <linux/rtc.h>
++#include <linux/time.h>
+ #include <linux/utsname.h>
+ #endif
+ #ifdef SECURE_HOST
+@@ -1415,10 +1415,13 @@ static void woal_get_hostname(char *hostn
+  */
+ static void woal_get_timestamp(char *tstamp)
+ {
+-	struct rtc_time time;
++	struct tm time;
+ 
+-	time = rtc_ktime_to_tm(ktime_get_real());
+-	if (snprintf(tstamp, MAX_TIME_LEN, "%ptRs\n", &time) <= 0)
++	time64_to_tm(ktime_get_real_seconds(), 0, &time);
++	if (snprintf(tstamp, MAX_TIME_LEN,
++		     "%04ld-%02d-%02d %02d:%02d:%02d UTC\n",
++		     time.tm_year + 1900, time.tm_mon + 1, time.tm_mday,
++		     time.tm_hour, time.tm_min, time.tm_sec) <= 0)
+ 		PRINTM(MERROR, "Failed to print max time length in tstamp\n");
+ }
+ #endif

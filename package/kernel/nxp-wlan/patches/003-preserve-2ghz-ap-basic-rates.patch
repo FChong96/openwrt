@@ -1,0 +1,41 @@
+From: FChong96 <FChong96@users.noreply.github.com>
+Date: Thu, 30 Jul 2026 17:55:00 +0800
+Subject: [PATCH] mlan: preserve AP basic rates for 2.4 GHz association
+
+OpenWrt creates its managed interface from the driver's Wi-Fi Direct BSS
+when the IW612 STA, uAP and Wi-Fi Direct interfaces are registered
+together.  wlan_get_supported_rates() intentionally returns an OFDM-only
+rate set for that BSS type.  This removes the mandatory CCK basic rates
+from association requests to ordinary 2.4 GHz access points, which can
+then reject association with IEEE status code 18.
+
+IW612 supports the complete legacy 2.4 GHz rate set.  For a 2.4 GHz BSS,
+preserve the rate set advertised by the AP after validating that there is
+at least one common rate.  Leave 5 GHz and 6 GHz association unchanged.
+
+Signed-off-by: FChong96 <FChong96@users.noreply.github.com>
+---
+ mlan/mlan_join.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+--- a/mlan/mlan_join.c
++++ b/mlan/mlan_join.c
+@@ -406,6 +406,18 @@ static mlan_status wlan_setup_rates_from_
+ 		return MLAN_STATUS_FAILURE;
+ 	}
+ 
++	/*
++	 * A cfg80211 managed interface backed by the Wi-Fi Direct BSS gets an
++	 * OFDM-only card rate set.  That is valid for P2P, but an ordinary
++	 * 2.4 GHz AP may require CCK rates in its BSSBasicRateSet and reject
++	 * association with status 18 when they are missing.  IW612 supports
++	 * all legacy 2.4 GHz rates, so preserve the AP's advertised set.
++	 */
++	if (pbss_desc->bss_band & (BAND_B | BAND_G))
++		memcpy_ext(pmpriv->adapter, pout_rates,
++			   pbss_desc->supported_rates, WLAN_SUPPORTED_RATES,
++			   WLAN_SUPPORTED_RATES);
++
+ 	*pout_rates_size =
+ 		MIN(wlan_strlen((char *)pout_rates), WLAN_SUPPORTED_RATES);
+ 

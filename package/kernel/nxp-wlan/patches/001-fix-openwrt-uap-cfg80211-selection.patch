@@ -1,0 +1,25 @@
+From: OpenWrt i.MX95 port
+Subject: [PATCH] Fix uAP cfg80211 selection for OpenWrt backports
+
+The OpenWrt-specific branch of the uAP cfg80211 selection accidentally
+updates CONFIG_STA_CFG80211. This leaves UAP_CFG80211 disabled when the
+kernel wireless stack is supplied by OpenWrt backports.
+
+--- a/Makefile
++++ b/Makefile
+@@ -460,12 +460,12 @@ endif
+ # OpenWrt
+ ifeq ($(CONFIG_OPENWRT_SUPPORT), y)
+ ifeq ($(CPTCFG_CFG80211),y)
+-	CONFIG_STA_CFG80211=y
++	CONFIG_UAP_CFG80211=y
+ else
+ ifeq ($(CPTCFG_CFG80211),m)
+-	CONFIG_STA_CFG80211=y
++	CONFIG_UAP_CFG80211=y
+ else
+-	CONFIG_STA_CFG80211=n
++	CONFIG_UAP_CFG80211=n
+ endif
+ endif
+ endif

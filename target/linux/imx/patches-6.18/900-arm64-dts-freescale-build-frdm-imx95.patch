@@ -1,0 +1,16 @@
+From: OpenWrt Project <openwrt-devel@lists.openwrt.org>
+Subject: [PATCH] arm64: dts: freescale: build FRDM-i.MX95 DTB
+
+The board DTS is supplied by the i.MX target files overlay until it is
+available in the selected upstream kernel.
+
+--- a/arch/arm64/boot/dts/freescale/Makefile
++++ b/arch/arm64/boot/dts/freescale/Makefile
+@@ -371,6 +371,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx93-tqma9352
+ dtb-$(CONFIG_ARCH_MXC) += imx93-var-som-symphony.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx943-evk.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-15x15-evk.dtb
++dtb-$(CONFIG_ARCH_MXC) += imx95-15x15-frdm.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-sof.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx95-tqma9596sa-mb-smarc-2.dtb
