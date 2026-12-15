@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>OpenClash 管理</title>
+	<style>
+		:root {
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			color: #172033;
+			background: #eef3f8;
+		}
+		body {
+			margin: 0;
+			min-height: 100vh;
+			background:
+				radial-gradient(circle at top left, #d5f3e8 0, transparent 38rem),
+				linear-gradient(135deg, #eef3f8, #e7edf6);
+		}
+		main {
+			width: min(960px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 56px 0;
+		}
+		.hero {
+			padding: 32px;
+			border: 1px solid rgba(22, 53, 81, .12);
+			border-radius: 24px;
+			background: rgba(255, 255, 255, .8);
+			box-shadow: 0 20px 60px rgba(45, 67, 92, .12);
+			backdrop-filter: blur(12px);
+		}
+		h1 {
+			margin: 0 0 10px;
+			font-size: clamp(28px, 5vw, 46px);
+			letter-spacing: -.04em;
+		}
+		.subtitle {
+			margin: 0;
+			max-width: 720px;
+			color: #526277;
+			line-height: 1.65;
+		}
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+			gap: 16px;
+			margin-top: 24px;
+		}
+		.card {
+			display: block;
+			padding: 22px;
+			border: 1px solid rgba(22, 53, 81, .1);
+			border-radius: 18px;
+			color: inherit;
+			background: rgba(255, 255, 255, .88);
+			text-decoration: none;
+			transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+		}
+		.card:hover {
+			transform: translateY(-3px);
+			border-color: #25a679;
+			box-shadow: 0 14px 30px rgba(37, 166, 121, .12);
+		}
+		.card strong {
+			display: block;
+			margin-bottom: 8px;
+			font-size: 18px;
+		}
+		.card span {
+			color: #667589;
+			line-height: 1.5;
+		}
+		.primary {
+			color: #fff;
+			border-color: #14835f;
+			background: linear-gradient(135deg, #14835f, #20a97a);
+		}
+		.primary span {
+			color: rgba(255, 255, 255, .82);
+		}
+		.notice {
+			margin: 24px 0 0;
+			padding: 16px 18px;
+			border-radius: 14px;
+			color: #674d00;
+			background: #fff4c5;
+			line-height: 1.55;
+		}
+		footer {
+			margin-top: 22px;
+			color: #6c7989;
+			font-size: 14px;
+			text-align: center;
+		}
+		@media (prefers-color-scheme: dark) {
+			:root { color: #edf5f2; background: #101820; }
+			body { background: radial-gradient(circle at top left, #183c32, transparent 38rem), #101820; }
+			.hero, .card { background: rgba(22, 32, 43, .88); border-color: rgba(255, 255, 255, .1); }
+			.subtitle, .card span, footer { color: #a9b7c5; }
+			.notice { color: #ffe9a0; background: #4c401c; }
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<section class="hero">
+			<h1>OpenClash 快速管理</h1>
+			<p class="subtitle">
+				LuCI 登录后即可更新订阅、切换配置、
+				调整 OpenClash 设置。
+			</p>
+
+			<div class="grid">
+				<a class="card primary" href="/cgi-bin/luci/admin/network/wireless">
+					<strong>Wi‑Fi 扫描与切换</strong>
+					<span>扫描附近网络、加入热点，并管理 无线连接。</span>
+				</a>
+				<a class="card primary" href="/cgi-bin/luci/admin/services/openclash/client">
+					<strong>状态与代理节点</strong>
+					<span>检查核心状态、打开控制面板并切换节点。</span>
+				</a>
+				<a class="card" href="/cgi-bin/luci/admin/services/openclash/config-subscribe">
+					<strong>更新订阅</strong>
+					<span>新增、编辑、手动刷新或定时更新订阅。</span>
+				</a>
+				<a class="card" href="/cgi-bin/luci/admin/services/openclash/config">
+					<strong>切换配置</strong>
+					<span>选择当前 YAML、检查配置、编辑或回滚文件。</span>
+				</a>
+				<a class="card" href="/cgi-bin/luci/admin/services/openclash/settings">
+					<strong>插件设置</strong>
+					<span>修改运行模式、DNS、访问控制和控制面板。</span>
+				</a>
+				<a class="card" href="/cgi-bin/luci/admin/services/openclash/config-overwrite">
+					<strong>覆写设置</strong>
+					<span>管理不会随订阅更新丢失的本地规则和参数。</span>
+				</a>
+			</div>
+
+			<p class="notice">
+				订阅 URL 等同于账号凭据，请勿提交到 GitHub 或公开截图。
+				请通过可信局域网访问，并为管理界面设置强密码。
+			</p>
+		</section>
+		<footer>OpenWrt · OpenClash 统一管理入口</footer>
+	</main>
+</body>
+</html>

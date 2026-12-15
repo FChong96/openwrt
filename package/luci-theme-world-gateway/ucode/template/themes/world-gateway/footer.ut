@@ -1,0 +1,10 @@
+		{% if (!blank_page): %}
+		</div>
+		<footer>
+			<span>A gateway to the world · {{ version.distname }} {{ version.distversion }}</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+		</footer>
+		<script>L.require('menu-world-gateway')</script>
+		{% endif %}
+	</body>
+</html>

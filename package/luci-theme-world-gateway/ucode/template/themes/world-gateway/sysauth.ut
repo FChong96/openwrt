@@ -1,0 +1,66 @@
+{#
+ Copyright 2026 FChong96
+ Licensed to the public under the Apache License 2.0.
+-#}
+
+{% include('header', { blank_page: true, login_page: true }) %}
+
+<main class="wg-login">
+	<section class="wg-login-intro">
+		<div class="wg-login-brand">
+			<img src="{{ media }}/logo.svg" alt="">
+			<span>A gateway to the world</span>
+		</div>
+		<p class="wg-eyebrow">OPENWRT</p>
+		<h1>Your network.<br><em>Beyond borders.</em></h1>
+		<p class="wg-lead">A calm, secure gateway for every device at home.</p>
+	</section>
+
+	<section class="wg-login-card">
+		<div class="wg-card-heading">
+			<span class="wg-card-icon" aria-hidden="true">↗</span>
+			<div><h2>{{ _('Welcome back') }}</h2><p>{{ _('Sign in to manage your gateway') }}</p></div>
+		</div>
+
+		{% if (auth_message): %}
+		<div class="alert-message{% if (auth_plugin): %} warning{% endif %}">{{ auth_message }}</div>
+		{% elif (fuser): %}
+		<div class="alert-message error">{{ _('Invalid username and/or password! Please try again.') }}</div>
+		{% endif %}
+
+		<form method="post" class="cbi-map wg-auth-form">
+			<label for="luci_username">{{ _('Username') }}</label>
+			<input name="luci_username" id="luci_username" type="text" autocomplete="username" value="{{ entityencode(duser, true) }}" autofocus>
+
+			<label for="luci_password">{{ _('Password') }}</label>
+			<input name="luci_password" id="luci_password" type="password" autocomplete="current-password">
+
+			{% if (auth_fields): %}
+				{% for (let field in auth_fields): %}
+				<label for="{{ field.name }}">{{ _(field.label ?? field.name) }}</label>
+				<input name="{{ field.name }}" id="{{ field.name }}" type="{{ field.type ?? 'text' }}"
+					{% if (field.placeholder): %}placeholder="{{ field.placeholder }}"{% endif %}
+					{% if (field.inputmode): %}inputmode="{{ field.inputmode }}"{% endif %}
+					{% if (field.pattern): %}pattern="{{ field.pattern }}"{% endif %}
+					{% if (field.maxlength): %}maxlength="{{ field.maxlength }}"{% endif %}
+					{% if (field.autocomplete): %}autocomplete="{{ field.autocomplete }}"{% endif %}
+					{% if (field.required): %}required{% endif %}>
+				{% endfor %}
+			{% endif %}
+
+			{% if (auth_html): %}<div class="wg-auth-extra">{{ auth_html }}</div>{% endif %}
+			{% if (auth_assets): %}
+				{% for (let asset in auth_assets): %}
+					{% if (asset.type == 'script'): %}<script src="{{ asset.src }}"></script>{% endif %}
+				{% endfor %}
+			{% endif %}
+
+			<button class="btn cbi-button-positive important" type="submit">{{ _('Enter gateway') }} <span aria-hidden="true">→</span></button>
+		</form>
+		<p class="wg-card-foot"><span class="wg-status-dot"></span>{{ _('Protected local access') }}</p>
+	</section>
+
+	<p class="wg-login-footer">Powered by OpenWrt</p>
+</main>
+
+{% include('footer', { blank_page: true }) %}

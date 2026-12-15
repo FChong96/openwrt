@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -eu
+
+core="/etc/openclash/core/clash_meta"
+
+test -x "$core"
+test -x /etc/init.d/openclash
+test -x /usr/sbin/nft
+test -x /usr/sbin/dnsmasq
+
+version="$($core -v 2>&1)"
+echo "$version" | grep -q 'Mihomo Meta'
+
+test -d /usr/share/openclash
+test -f /etc/config/openclash
+
+echo "$version"
+echo "PASS: OpenClash files, Mihomo ARM64 core and nftables userspace are ready"

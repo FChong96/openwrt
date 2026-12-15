@@ -1,0 +1,9 @@
+#!/bin/sh
+
+uci -q batch <<'EOF'
+set luci.themes.WorldGateway='/luci-static/world-gateway'
+set luci.main.mediaurlbase='/luci-static/world-gateway'
+commit luci
+EOF
+
+exit 0

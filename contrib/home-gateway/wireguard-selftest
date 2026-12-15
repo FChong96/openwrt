@@ -1,0 +1,36 @@
+#!/bin/sh
+
+set -eu
+
+iface="wg-selftest"
+key_file=""
+created=0
+
+cleanup() {
+	[ "$created" -eq 0 ] || ip link delete "$iface" 2>/dev/null || true
+	[ -z "$key_file" ] || rm -f "$key_file"
+}
+
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+command -v ip >/dev/null
+command -v wg >/dev/null
+
+if ip link show "$iface" >/dev/null 2>&1; then
+	echo "$iface already exists; remove it before running this test" >&2
+	exit 1
+fi
+
+umask 077
+key_file="$(mktemp)"
+wg genkey > "$key_file"
+ip link add dev "$iface" type wireguard
+created=1
+wg set "$iface" listen-port 51820 private-key "$key_file"
+ip link set dev "$iface" up
+
+test "$(wg show "$iface" listen-port)" = "51820"
+wg show "$iface" public-key | grep -Eq '^[A-Za-z0-9+/]{43}=$'
+
+echo "PASS: WireGuard kernel interface and userspace control path are working"
